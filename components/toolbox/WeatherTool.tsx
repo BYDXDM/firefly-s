@@ -95,9 +95,10 @@ function getWeatherIcon(iconCode: string) {
   const code = parseInt(iconCode);
   if (code === 100) return <Sun className="text-amber-400" size={38} />;
   if (code >= 101 && code <= 104) return <Cloud className="text-slate-300" size={38} />;
+  // 302-304（雷阵雨/雷暴）必须排在 300-399 之前，否则永远落入普通雨滴分支（CODE-REVIEW P2-9）
+  if (code >= 302 && code <= 304) return <CloudLightning className="text-violet-400" size={38} />;
   if (code >= 300 && code <= 399) return <CloudRain className="text-blue-400" size={38} />;
   if (code >= 400 && code <= 499) return <Snowflake className="text-indigo-200" size={38} />;
-  if (code >= 302 && code <= 304) return <CloudLightning className="text-violet-400" size={38} />;
   return <Wind className="text-slate-400" size={38} />;
 }
 

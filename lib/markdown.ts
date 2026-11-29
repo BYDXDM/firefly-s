@@ -33,14 +33,18 @@ function cleanMarkdown(content: string): string {
   content = content.replace(/\r\n/g, '\n');
   content = content.replace(/[\u200B-\u200D\uFEFF]/g, '');
   content = content.replace(/^[ \t]+$/gm, '');
-  content = content.replace(/^(\s*\d+)\.([^ \n])/gm, '$1. $2');
 
   const blocks = content.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g);
   return blocks.map((block, index) => {
     // 奇数索引是代码块，原样返回，绝对不碰！
     if (index % 2 === 1) return block;
-    // 偶数索引是正文。3 个连续 \n 相当于中间空了 1 行真正的空白
-    return block.replace(/\n{3,}/g, (match) => '\n\n' + '<br/>'.repeat(match.length - 2) + '\n\n');
+    // 偶数索引是正文，只对正文做两件事：
+    // 1. 修复数字列表缺空格（1.百度 -> 1. 百度）——必须在代码块保护之内做，
+    //    否则会污染围栏里的 `1.e5`、`//1.下载` 之类内容（单测曾抓到此问题）
+    // 2. 3 个连续 \n 相当于中间空了 1 行真正的空白，注入 <br/> 拯救被引擎吞掉的空行
+    return block
+      .replace(/^(\s*\d+)\.([^ \n])/gm, '$1. $2')
+      .replace(/\n{3,}/g, (match) => '\n\n' + '<br/>'.repeat(match.length - 2) + '\n\n');
   }).join('');
 }
 
