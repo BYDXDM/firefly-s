@@ -23,6 +23,17 @@ beforeEach(() => {
 
 /** lib/content — 内容层唯一入口（fs 已 mock） */
 describe('lib/content getSortedPosts', () => {
+  it('空格分隔日期（历史格式）与 T 分隔 ISO 日期混排仍按时间正确倒序（Safari 兼容，P3-3）', () => {
+    memfs.reset(Object.fromEntries([
+      post('a-old.md', md('title: 空格早\ndate: "2026-03-24 08:00:00"', '内容A')),
+      post('b-mid.md', md('title: ISO 中\ndate: "2026-03-24T12:00:00"', '内容B')),
+      post('c-new.md', md('title: 空格晚\ndate: "2026-03-25 09:00:00"', '内容C')),
+      post('d-bad.md', md('title: 坏日期\ndate: "2026.3.24"', '内容D')),
+    ]));
+    return import('@/lib/content').then(({ getSortedPosts }) => {
+      expect(getSortedPosts().map((p) => p.title)).toEqual(['空格晚', 'ISO 中', '空格早', '坏日期']);
+    });
+  });
   it('按日期倒序排序，同日按 slug 倒序', () => {
     memfs.reset(Object.fromEntries([
       post('a-first.md', md('title: 旧文\ndate: "2026-03-24 10:00:00"', '内容A')),
@@ -128,6 +139,23 @@ describe('lib/content 其它导出', () => {
     const links = getRecentPostLinks('d', 2);
     expect(links.map((l) => l.slug)).toEqual(['c', 'b']);
     expect(links[0]).not.toHaveProperty('content');
+  });
+});
+
+describe('lib/content safeParseDate（Safari 兼容解析，P3-3）', () => {
+  it('空格分隔日期可解析，且与 T 分隔（Chrome 对空格格式的语义）结果一致', async () => {
+    const { safeParseDate } = await import('@/lib/content');
+    const d = safeParseDate('2026-03-24 10:30:00');
+    expect(isNaN(d.getTime())).toBe(false);
+    expect(d.getTime()).toBe(new Date('2026-03-24T10:30:00').getTime());
+  });
+
+  it('严格 ISO 原样透传；非目标格式的输入不改动、行为与 new Date 一致', async () => {
+    const { safeParseDate } = await import('@/lib/content');
+    expect(safeParseDate('2026-03-24T02:44:21.214Z').toISOString()).toBe('2026-03-24T02:44:21.214Z');
+    // V8（Node/Chrome）能解析的点分格式原样透传（Safari 端解析不了，调用方自行兜底）
+    expect(safeParseDate('2026.3.24').getTime()).toBe(new Date('2026.3.24').getTime());
+    expect(isNaN(safeParseDate('not-a-date').getTime())).toBe(true);
   });
 });
 

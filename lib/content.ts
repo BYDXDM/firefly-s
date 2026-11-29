@@ -34,10 +34,23 @@ function normalizeDate(value: unknown): string {
   return typeof value === 'string' && value ? value : '1970-01-01';
 }
 
+/**
+ * Safari 兼容的日期解析（CODE-REVIEW P3-3）。
+ * 历史内容里存在 "YYYY-MM-DD HH:mm:ss"（空格分隔）——不是严格 ISO 8601，
+ * Safari 的 new Date() 对它返回 Invalid Date。统一把首个空格替换为 'T'
+ * 再交给 Date（无时区后缀按本地时间解析，与 Chrome 对空格格式的语义一致）。
+ * 无法解析的输入原样透传（返回 Invalid Date），由调用方兜底。
+ */
+export function safeParseDate(value: string): Date {
+  const s = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(value) ? value.replace(' ', 'T') : value;
+  return new Date(s);
+}
+
 export function formatUpdateTime(dateString: string): string {
   if (!dateString || dateString === '1970-01-01') return '刚刚更新';
   try {
-    const d = new Date(dateString);
+    // safeParseDate：空格分隔的历史日期在 Safari 下也能解析
+    const d = safeParseDate(dateString);
     if (isNaN(d.getTime())) return dateString;
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -82,7 +95,8 @@ function readMarkdownDir(dirName: string): { slug: string; data: Record<string, 
 /** 按日期倒序（同日按 slug 倒序），保证顺序稳定 */
 function sortByDateDesc<T extends { slug: string; date: string }>(items: T[]): T[] {
   return items.sort((a, b) => {
-    const diff = new Date(b.date).getTime() - new Date(a.date).getTime();
+    // safeParseDate：空格分隔的历史日期在 Safari 下也能解析
+    const diff = safeParseDate(b.date).getTime() - safeParseDate(a.date).getTime();
     if (diff !== 0) return diff;
     return b.slug.localeCompare(a.slug);
   });

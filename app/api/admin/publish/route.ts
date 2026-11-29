@@ -23,7 +23,9 @@ export async function POST(req: Request) {
     
     // 补零函数
     const pad = (n: number) => String(n).padStart(2, '0');
-    const displayDateString = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    // 严格 ISO 8601（T 分隔、本地时间）：空格分隔的 "YYYY-MM-DD HH:mm:ss" 不是标准 ISO，
+    // Safari 的 new Date() 会解析成 Invalid Date（CODE-REVIEW P3-3）
+    const displayDateString = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
     let fileName = '';
     let fileContent = '';

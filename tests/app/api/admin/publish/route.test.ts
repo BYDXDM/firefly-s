@@ -75,6 +75,22 @@ describe('POST /api/admin/publish', () => {
     expect(parsed.content).toContain('内容');
   });
 
+  it('发布文章/杂谈写入的 date 是严格 ISO 8601（Safari 可解析，P3-3）', async () => {
+    for (const type of ['post', 'chatter']) {
+      const res = await POST(makeReq('http://localhost/api/admin/publish', {
+        method: 'POST',
+        body: { type, title: `日期格式-${type}`, content: '正文' },
+        headers: AUTH,
+      }));
+      const data = await res.json();
+      const parsed = matter(memfs.files.get(path.join(ROOT, type === 'post' ? 'posts' : 'chatters', data.fileName).replace(/\\/g, '/'))!);
+      const date = String(parsed.data.date);
+      // 不得再写空格分隔的 "YYYY-MM-DD HH:mm:ss"（Safari 解析为 Invalid Date）
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+      expect(isNaN(new Date(date).getTime())).toBe(false);
+    }
+  });
+
   it('同名文章不静默覆盖：追加 -2 序号', async () => {
     const body = { type: 'post', title: '我的博客', content: '正文' };
     const first = await (await POST(makeReq('http://localhost/api/admin/publish', { method: 'POST', body, headers: AUTH }))).json();
