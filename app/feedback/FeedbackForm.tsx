@@ -11,7 +11,7 @@ const FEEDBACK_OPTIONS = [
 
 type FeedbackType = (typeof FEEDBACK_OPTIONS)[number]['value'];
 
-const inputClass = "w-full bg-white/50 dark:bg-slate-900/50 border border-white/50 dark:border-white/10 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium outline-none focus:border-indigo-400 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 transition-all backdrop-blur-sm";
+const inputClass = "w-full bg-white/50 dark:bg-slate-900/50 border border-white/50 dark:border-white/10 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium outline-none focus:border-sky-400 dark:focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 transition-all backdrop-blur-sm";
 
 export default function FeedbackForm() {
   const [type, setType] = useState<FeedbackType>('suggestion');
@@ -74,7 +74,7 @@ export default function FeedbackForm() {
             <p className="text-slate-500 dark:text-slate-400 font-medium mb-8">感谢反馈，站长会尽快查看～</p>
             <button
               onClick={() => { setDone(false); setContent(''); setNickname(''); setContact(''); }}
-              className="px-6 py-2.5 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-bold shadow-lg shadow-indigo-500/30 transition-all active:scale-95"
+              className="px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-lg shadow-sky-500/30 transition-all active:scale-95"
             >
               再写一条
             </button>
@@ -99,11 +99,11 @@ export default function FeedbackForm() {
                     onClick={() => setType(opt.value)}
                     className={`text-left rounded-2xl px-4 py-3 border transition-all active:scale-[0.98] ${
                       type === opt.value
-                        ? 'bg-indigo-500/10 dark:bg-indigo-400/10 border-indigo-400 dark:border-indigo-400/60 shadow-[0_0_20px_rgba(99,102,241,0.15)]'
-                        : 'bg-white/40 dark:bg-slate-900/40 border-white/50 dark:border-white/10 hover:border-indigo-300 dark:hover:border-indigo-400/40'
+                        ? 'bg-sky-500/10 dark:bg-sky-400/10 border-sky-400 dark:border-sky-400/60 shadow-[0_0_20px_rgba(2,132,199,0.15)]'
+                        : 'bg-white/40 dark:bg-slate-900/40 border-white/50 dark:border-white/10 hover:border-sky-300 dark:hover:border-sky-400/40'
                     }`}
                   >
-                    <span className={`block text-sm font-black ${type === opt.value ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200'}`}>{opt.label}</span>
+                    <span className={`block text-sm font-black ${type === opt.value ? 'text-sky-600 dark:text-sky-300' : 'text-slate-700 dark:text-slate-200'}`}>{opt.label}</span>
                     <span className="block text-[11px] text-slate-400 dark:text-slate-500 mt-1 font-medium">{opt.desc}</span>
                   </button>
                 ))}
@@ -169,7 +169,7 @@ export default function FeedbackForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="self-start inline-flex items-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 disabled:opacity-60 text-white text-sm font-black shadow-lg shadow-indigo-500/30 transition-all active:scale-95"
+              className="self-start inline-flex items-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-sky-500 to-purple-500 hover:from-sky-600 hover:to-purple-600 disabled:opacity-60 text-white text-sm font-black shadow-lg shadow-sky-500/30 transition-all active:scale-95"
             >
               {submitting ? (
                 <>

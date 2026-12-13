@@ -56,7 +56,7 @@ export default function MomoTalkNotice({ latest }: { latest: NoticeData | null }
           className="fixed top-20 right-4 sm:right-6 z-[9500] w-[280px] sm:w-[300px] rounded-2xl overflow-hidden shadow-2xl border border-sky-200/60 dark:border-sky-800/50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl"
         >
           {/* MOMOTALK 标题栏 */}
-          <div className="bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-sky-500 to-sky-500 px-4 py-2 flex items-center justify-between">
             <span className="text-white text-[11px] font-black tracking-[0.25em]">MOMOTALK</span>
             <button
               onClick={dismiss}
@@ -86,7 +86,7 @@ export default function MomoTalkNotice({ latest }: { latest: NoticeData | null }
               </div>
             </div>
             <div className="mt-2.5 text-right">
-              <span className="inline-block text-[10px] font-black text-white bg-sky-500 group-hover:bg-indigo-500 transition-colors rounded-full px-3 py-1">
+              <span className="inline-block text-[10px] font-black text-white bg-sky-500 group-hover:bg-sky-500 transition-colors rounded-full px-3 py-1">
                 前往查看 →
               </span>
             </div>

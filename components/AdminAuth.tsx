@@ -82,7 +82,7 @@ export function useAdminAuth(): AdminAuthState & { LoginGate: (props: { children
     if (loading) {
       return (
         <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-slate-400">
-          <Loader2 className="animate-spin text-indigo-400" size={28} />
+          <Loader2 className="animate-spin text-sky-400" size={28} />
           <span className="text-xs font-black tracking-widest uppercase">正在验证身份...</span>
         </div>
       );
@@ -132,7 +132,7 @@ export function AdminLoginCard({ authRequired, onLogin }: {
     >
       <div className="bg-white/60 dark:bg-slate-800/50 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/40 dark:border-white/10 p-8 md:p-10 transition-colors duration-700">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-purple-500 shadow-lg shadow-indigo-500/30 mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-sky-500 to-purple-500 shadow-lg shadow-sky-500/30 mb-4">
             <LockKeyhole className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-1">管理员登录</h2>
@@ -153,7 +153,7 @@ export function AdminLoginCard({ authRequired, onLogin }: {
             onChange={(e) => setValue(e.target.value)}
             placeholder="管理密钥"
             autoFocus
-            className="w-full bg-white/50 dark:bg-slate-900/50 border border-white/50 dark:border-white/10 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 font-mono outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+            className="w-full bg-white/50 dark:bg-slate-900/50 border border-white/50 dark:border-white/10 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 font-mono outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 transition-all"
           />
           {error && (
             <motion.p
@@ -167,7 +167,7 @@ export function AdminLoginCard({ authRequired, onLogin }: {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 disabled:opacity-60 text-white text-sm font-black shadow-lg shadow-indigo-500/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-purple-500 hover:from-sky-600 hover:to-purple-600 disabled:opacity-60 text-white text-sm font-black shadow-lg shadow-sky-500/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
           >
             {submitting ? <Loader2 size={16} className="animate-spin" /> : <LockKeyhole size={16} />}
             {submitting ? '验证中…' : '登录控制台'}

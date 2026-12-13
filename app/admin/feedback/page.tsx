@@ -86,7 +86,7 @@ export default function AdminFeedbackPage() {
         <header className="mb-8">
           <h1 className="text-3xl font-black text-slate-900 dark:text-white mb-2">📮 建议箱管理</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
-            查看访客投递的建议。<a href="/admin" className="text-indigo-500 hover:underline">返回发布后台 →</a>
+            查看访客投递的建议。<a href="/admin" className="text-sky-500 hover:underline">返回发布后台 →</a>
           </p>
         </header>
 
@@ -104,7 +104,7 @@ export default function AdminFeedbackPage() {
               <p className="text-sm font-bold text-slate-500 dark:text-slate-400">共 {items.length} 条建议</p>
               <button
                 onClick={() => loadList(passkey)}
-                className="text-xs font-bold text-indigo-500 hover:text-indigo-600 px-3 py-1.5 rounded-full bg-indigo-500/10 transition-colors"
+                className="text-xs font-bold text-sky-500 hover:text-sky-600 px-3 py-1.5 rounded-full bg-sky-500/10 transition-colors"
               >
                 ↻ 刷新
               </button>
@@ -127,7 +127,7 @@ export default function AdminFeedbackPage() {
                       className="bg-white/60 dark:bg-slate-800/50 backdrop-blur-xl rounded-2xl shadow-lg border border-white/40 dark:border-white/10 p-5 transition-colors"
                     >
                       <div className="flex items-center flex-wrap gap-2 mb-2">
-                        <span className="text-xs font-black px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+                        <span className="text-xs font-black px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-300">
                           {formatType(item.type)}
                         </span>
                         <span className="text-sm font-black text-slate-800 dark:text-slate-100">{item.nickname}</span>

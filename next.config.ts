@@ -13,9 +13,12 @@ const nextConfig: NextConfig = {
   // 生产环境自动压缩传输（gzip/brotli，Vercel 默认开启，设为 true 确保）
   compress: true,
 
-  // 图片资源：本站多数为远程/外部图床，跳过 next/image 优化以兼容外部域名
+  // 图片优化：next/image 自动转 WebP + 响应式尺寸；放行图床与 Unsplash 封面域名
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      { protocol: 'https', hostname: 'bu.dusays.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+    ],
   },
 
   // ✅ 类型错误已在源码修复，去掉忽略开关让 Vercel 部署时进行类型检查，杜绝带 bug 上线

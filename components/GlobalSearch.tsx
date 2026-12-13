@@ -121,7 +121,7 @@ export default function GlobalSearch() {
       {/* 唤起按钮（左下角悬浮，工具箱按钮上方；右下角已由悬浮播放器占用，left-6 会与工具箱重叠） */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-20 left-6 z-40 flex items-center gap-2 rounded-full bg-indigo-500/90 hover:bg-indigo-600 text-white pl-3.5 pr-4 py-2.5 shadow-lg shadow-indigo-500/30 backdrop-blur transition-all hover:scale-105 active:scale-95"
+        className="fixed bottom-20 left-6 z-40 flex items-center gap-2 rounded-full bg-sky-500/90 hover:bg-sky-600 text-white pl-3.5 pr-4 py-2.5 shadow-lg shadow-sky-500/30 backdrop-blur transition-all hover:scale-105 active:scale-95"
         aria-label="搜索"
       >
         <Search size={16} />
@@ -174,10 +174,10 @@ export default function GlobalSearch() {
                     key={`${item.type}-${item.slug}`}
                     href={item.url}
                     onClick={() => setOpen(false)}
-                    className="flex flex-col gap-1 px-4 py-3 rounded-2xl hover:bg-indigo-500/10 dark:hover:bg-indigo-400/10 transition-colors"
+                    className="flex flex-col gap-1 px-4 py-3 rounded-2xl hover:bg-sky-500/10 dark:hover:bg-sky-400/10 transition-colors"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-500/15 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 font-black">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-sky-500/15 dark:bg-sky-400/15 text-sky-600 dark:text-sky-300 font-black">
                         {TYPE_LABEL[item.type]}
                       </span>
                       <h4 className="text-sm font-bold text-slate-800 dark:text-white line-clamp-1">

@@ -71,7 +71,7 @@ export default function SplashScreen() {
         >
           {/* 背景光晕 */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-indigo-600/15 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-sky-600/15 blur-3xl" />
           </div>
 
           <div className="relative z-10 flex flex-col items-center px-6">
@@ -80,7 +80,7 @@ export default function SplashScreen() {
               <motion.div
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-500 opacity-50 blur-md"
+                className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-sky-500 via-sky-400 to-sky-500 opacity-50 blur-md"
               />
               <div className="relative w-full h-full rounded-xl border-2 border-sky-300/60 bg-slate-900 shadow-[0_0_28px_rgba(56,189,248,0.35)] p-1.5 flex items-center justify-center">
                 <img src={siteConfig.avatarUrl} alt="Avatar" className="w-full h-full rounded-lg object-cover" />

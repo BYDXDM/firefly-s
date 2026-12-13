@@ -378,7 +378,7 @@ export default function AdminPage() {
               唯花控制台
             </motion.h1>
             <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium italic opacity-80 flex items-center justify-center gap-1.5 md:gap-2">
-              <Sparkles size={12} className="text-indigo-500 animate-pulse" />
+              <Sparkles size={12} className="text-sky-500 animate-pulse" />
               在这里自由发布你的文章、生活说说以及杂谈随笔吧喵~
             </p>
             <button
@@ -430,8 +430,8 @@ export default function AdminPage() {
                 onClick={() => { setActiveTab('moment'); setNotification(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs md:text-sm font-black transition-all ${
                   activeTab === 'moment' 
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20' 
-                    : 'text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/20' 
+                    : 'text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <Coffee size={14} className="md:w-4 md:h-4" /> 记录说说 (Moment)
@@ -441,8 +441,8 @@ export default function AdminPage() {
                 onClick={() => { setActiveTab('post'); setNotification(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs md:text-sm font-black transition-all ${
                   activeTab === 'post' 
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20' 
-                    : 'text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/20' 
+                    : 'text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <FileText size={14} className="md:w-4 md:h-4" /> 写篇文章 (Post)
@@ -452,8 +452,8 @@ export default function AdminPage() {
                 onClick={() => { setActiveTab('chatter'); setNotification(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs md:text-sm font-black transition-all ${
                   activeTab === 'chatter' 
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20' 
-                    : 'text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/20' 
+                    : 'text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <MessageSquare size={14} className="md:w-4 md:h-4" /> 云端杂谈 (Chatter)
@@ -463,8 +463,8 @@ export default function AdminPage() {
                 onClick={() => { setActiveTab('manage'); setNotification(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs md:text-sm font-black transition-all ${
                   activeTab === 'manage'
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
-                    : 'text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/20'
+                    : 'text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <NotebookPen size={14} className="md:w-4 md:h-4" /> 内容管理
@@ -474,8 +474,8 @@ export default function AdminPage() {
                 onClick={() => { setActiveTab('settings'); setNotification(null); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs md:text-sm font-black transition-all ${
                   activeTab === 'settings'
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
-                    : 'text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-sky-500 text-white shadow-lg shadow-sky-500/20'
+                    : 'text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <Settings size={14} className="md:w-4 md:h-4" /> 站点设置
@@ -487,7 +487,7 @@ export default function AdminPage() {
               <div className="flex flex-col gap-4">
                 {manageLoading && (
                   <div className="flex items-center justify-center gap-2 py-10 text-slate-400 text-sm font-bold">
-                    <Loader2 size={16} className="animate-spin text-indigo-400" /> 正在加载文章列表...
+                    <Loader2 size={16} className="animate-spin text-sky-400" /> 正在加载文章列表...
                   </div>
                 )}
                 {!manageLoading && manageList && manageList.length === 0 && (
@@ -504,13 +504,13 @@ export default function AdminPage() {
                       <p className="text-sm font-black text-slate-800 dark:text-white truncate">{post.title || post.slug}</p>
                       <p className="text-[11px] text-slate-400 dark:text-slate-500 font-bold mt-1">
                         {post.date}
-                        {post.tags.length > 0 && <span className="ml-2 text-indigo-400">{post.tags.map((t) => `#${t}`).join(' ')}</span>}
+                        {post.tags.length > 0 && <span className="ml-2 text-sky-400">{post.tags.map((t) => `#${t}`).join(' ')}</span>}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleEditPost(post.slug)}
-                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-500 hover:text-indigo-600 px-3 py-2 rounded-full bg-indigo-500/10 transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-sky-500 hover:text-sky-600 px-3 py-2 rounded-full bg-sky-500/10 transition-colors"
                     >
                       <Pencil size={12} /> 编辑
                     </button>
@@ -524,7 +524,7 @@ export default function AdminPage() {
                   </div>
                 ))}
                 <p className="text-xs text-slate-400 dark:text-slate-500 font-bold flex items-center gap-1.5">
-                  <Shield size={12} className="text-indigo-500" />
+                  <Shield size={12} className="text-sky-500" />
                   列表基于当前部署的站点快照；线上模式下的增删改会在重新部署后反映到列表中
                 </p>
               </div>
@@ -537,7 +537,7 @@ export default function AdminPage() {
                   <img
                     src={currentAvatar}
                     alt="当前头像"
-                    className="w-24 h-24 rounded-full object-cover ring-4 ring-indigo-500/30 bg-white"
+                    className="w-24 h-24 rounded-full object-cover ring-4 ring-sky-500/30 bg-white"
                   />
                   <div className="flex flex-col gap-2 text-center sm:text-left">
                     <p className="text-sm font-black text-slate-800 dark:text-white">站长头像</p>
@@ -556,7 +556,7 @@ export default function AdminPage() {
                       type="button"
                       disabled={isUploadingAvatar}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="self-center sm:self-start mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-500 hover:bg-indigo-600 disabled:opacity-60 text-white text-xs font-black shadow-lg shadow-indigo-500/30 transition-all active:scale-95"
+                      className="self-center sm:self-start mt-1 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white text-xs font-black shadow-lg shadow-sky-500/30 transition-all active:scale-95"
                     >
                       {isUploadingAvatar ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
                       {isUploadingAvatar ? '上传中…' : '选择图片并保存'}
@@ -564,7 +564,7 @@ export default function AdminPage() {
                   </div>
                 </div>
                 <p className="text-xs text-slate-400 dark:text-slate-500 font-bold flex items-center gap-1.5">
-                  <Shield size={12} className="text-indigo-500" />
+                  <Shield size={12} className="text-sky-500" />
                   已通过密钥验证，发布与设置操作均受 ADMIN_PASSKEY 保护
                 </p>
               </div>
@@ -576,8 +576,8 @@ export default function AdminPage() {
 
               {/* 编辑模式横幅 */}
               {activeTab === 'post' && editSlug && (
-                <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-3">
-                  <span className="text-xs font-black text-indigo-600 dark:text-indigo-300">
+                <div className="flex items-center justify-between gap-3 bg-sky-500/10 border border-sky-500/30 rounded-xl px-4 py-3">
+                  <span className="text-xs font-black text-sky-600 dark:text-sky-300">
                     正在编辑文章：{editSlug}
                   </span>
                   <button
@@ -595,7 +595,7 @@ export default function AdminPage() {
                 <div className="flex flex-col gap-2">
                   <label className="text-xs md:text-sm font-black text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <span>文章标题</span>
-                    <span className="text-indigo-500 font-serif">*</span>
+                    <span className="text-sky-500 font-serif">*</span>
                   </label>
                   <input
                     type="text"
@@ -603,7 +603,7 @@ export default function AdminPage() {
                     placeholder="请输入极富创意的标题..."
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-bold"
+                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all font-bold"
                   />
                 </div>
               )}
@@ -617,7 +617,7 @@ export default function AdminPage() {
                     placeholder="一句话介绍一下这篇大作吧..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all"
                   />
                 </div>
               )}
@@ -635,7 +635,7 @@ export default function AdminPage() {
                       placeholder="例如: GROMACS, 脑洞, 摸鱼"
                       value={tags}
                       onChange={(e) => setTags(e.target.value)}
-                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-semibold"
+                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all font-semibold"
                     />
                   </div>
                 )}
@@ -647,7 +647,7 @@ export default function AdminPage() {
                     <select
                       value={mood}
                       onChange={(e) => setMood(e.target.value)}
-                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-bold"
+                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all font-bold"
                     >
                       <option value="思考" className="bg-slate-900 text-white">🤔 思考中</option>
                       <option value="摸鱼" className="bg-slate-900 text-white">🐟 摸鱼中</option>
@@ -669,7 +669,7 @@ export default function AdminPage() {
                       placeholder="例如: 江西省 南昌市"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-bold"
+                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-5 py-3 md:py-4 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all font-bold"
                     />
                   </div>
                 )}
@@ -689,8 +689,8 @@ export default function AdminPage() {
                   onClick={() => fileInputRef.current?.click()}
                   className={`border-2 border-dashed rounded-2xl md:rounded-3xl p-6 md:p-10 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-3 relative overflow-hidden group ${
                     dragOver 
-                      ? 'border-indigo-500 bg-indigo-500/5' 
-                      : 'border-slate-300 dark:border-slate-700 hover:border-indigo-400 bg-slate-50/10 hover:bg-slate-100/10'
+                      ? 'border-sky-500 bg-sky-500/5' 
+                      : 'border-slate-300 dark:border-slate-700 hover:border-sky-400 bg-slate-50/10 hover:bg-slate-100/10'
                   }`}
                 >
                   <input
@@ -704,17 +704,17 @@ export default function AdminPage() {
 
                   {isUploading ? (
                     <div className="flex flex-col items-center gap-2">
-                      <Loader2 size={36} className="text-indigo-500 animate-spin" />
+                      <Loader2 size={36} className="text-sky-500 animate-spin" />
                       <p className="text-xs md:text-sm text-slate-500 font-bold">后台加载数据并传送中，请稍候...</p>
                     </div>
                   ) : (
                     <>
-                      <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-500 group-hover:scale-110 transition-transform">
                         <Upload size={22} />
                       </div>
                       <div className="flex flex-col gap-1">
                         <p className="text-xs md:text-sm font-black text-slate-700 dark:text-slate-200">
-                          将图片拖拽至此，或 <span className="text-indigo-500 underline">点击浏览本地文件</span>
+                          将图片拖拽至此，或 <span className="text-sky-500 underline">点击浏览本地文件</span>
                         </p>
                         <p className="text-[10px] text-slate-400 font-medium">
                           支持 PNG、JPG、WEBP 格式，大小建议在 5MB 以内喵呜~
@@ -780,7 +780,7 @@ export default function AdminPage() {
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       rows={12}
-                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-4 md:p-6 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all leading-relaxed font-sans scrollbar-thin resize-none"
+                      className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-4 md:p-6 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all leading-relaxed font-sans scrollbar-thin resize-none"
                     />
                     <div className="w-full h-full min-h-[300px] bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-4 md:p-6 text-xs md:text-sm text-slate-800 dark:text-white overflow-y-auto leading-relaxed font-sans scrollbar-thin">
                       {content ? (
@@ -802,7 +802,7 @@ export default function AdminPage() {
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     rows={6}
-                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-4 md:p-6 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all leading-relaxed font-sans scrollbar-thin"
+                    className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200 dark:border-white/5 rounded-2xl p-4 md:p-6 text-xs md:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all leading-relaxed font-sans scrollbar-thin"
                   />
                 )}
               </div>
@@ -812,7 +812,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex items-center gap-1.5 text-slate-500 hover:text-indigo-500 transition-colors text-xs md:text-sm font-bold"
+                  className="flex items-center gap-1.5 text-slate-500 hover:text-sky-500 transition-colors text-xs md:text-sm font-bold"
                 >
                   <ArrowLeft size={14} /> 返回上一页
                 </button>
@@ -820,7 +820,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3.5 bg-indigo-500 hover:bg-indigo-600 disabled:bg-indigo-500/40 text-white rounded-xl md:rounded-2xl text-xs md:text-sm font-black tracking-widest shadow-lg shadow-indigo-500/30 transition-all hover:scale-[1.03] active:scale-[0.98] flex items-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                  className="px-8 py-3.5 bg-sky-500 hover:bg-sky-600 disabled:bg-sky-500/40 text-white rounded-xl md:rounded-2xl text-xs md:text-sm font-black tracking-widest shadow-lg shadow-sky-500/30 transition-all hover:scale-[1.03] active:scale-[0.98] flex items-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>

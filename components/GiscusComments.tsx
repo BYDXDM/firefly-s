@@ -42,7 +42,7 @@ export default function GiscusComments({
 
   if (!repo || !repoId || !categoryId) {
     return (
-      <div className="w-full rounded-2xl border border-indigo-200/40 dark:border-indigo-400/20 bg-indigo-500/5 dark:bg-indigo-400/5 px-6 py-8 text-center">
+      <div className="w-full rounded-2xl border border-sky-200/40 dark:border-sky-400/20 bg-sky-500/5 dark:bg-sky-400/5 px-6 py-8 text-center">
         <p className="text-sm font-bold text-slate-500 dark:text-slate-400">评论区待开启</p>
         <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">博主正在配置评论区，稍后再来看看喵~</p>
       </div>

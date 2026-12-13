@@ -98,7 +98,7 @@ function getWeatherIcon(iconCode: string) {
   // 302-304（雷阵雨/雷暴）必须排在 300-399 之前，否则永远落入普通雨滴分支（CODE-REVIEW P2-9）
   if (code >= 302 && code <= 304) return <CloudLightning className="text-violet-400" size={38} />;
   if (code >= 300 && code <= 399) return <CloudRain className="text-blue-400" size={38} />;
-  if (code >= 400 && code <= 499) return <Snowflake className="text-indigo-200" size={38} />;
+  if (code >= 400 && code <= 499) return <Snowflake className="text-sky-200" size={38} />;
   return <Wind className="text-slate-400" size={38} />;
 }
 
@@ -152,7 +152,7 @@ export default function WeatherTool() {
   if (loading) {
     return (
       <div className="h-48 flex flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="animate-spin text-indigo-400" size={28} />
+        <Loader2 className="animate-spin text-sky-400" size={28} />
         <span className="text-[10px] font-black tracking-widest uppercase">定位中 · 同步气象云...</span>
       </div>
     );
@@ -164,7 +164,7 @@ export default function WeatherTool() {
         <span>☁️ 天气服务暂时不可用</span>
         <button
           onClick={fetchWeather}
-          className="text-xs font-bold text-indigo-500 hover:text-indigo-600 px-3 py-1.5 rounded-full bg-indigo-500/10 transition-colors"
+          className="text-xs font-bold text-sky-500 hover:text-sky-600 px-3 py-1.5 rounded-full bg-sky-500/10 transition-colors"
         >
           ↻ 重试
         </button>
@@ -176,7 +176,7 @@ export default function WeatherTool() {
     <div className="flex flex-col gap-3 py-2">
       <div className="flex items-center justify-between">
         <div className="flex flex-col">
-          <span className="text-[10px] font-black uppercase tracking-widest mb-1 text-indigo-500 dark:text-indigo-400">
+          <span className="text-[10px] font-black uppercase tracking-widest mb-1 text-sky-500 dark:text-sky-400">
             {weather.source === 'qweather' ? '和风天气 · 实时' : 'Open-Meteo · 实时'}
           </span>
           <span className="text-base font-bold text-slate-800 dark:text-white">{weather.city}</span>

@@ -14,7 +14,7 @@ export default function NotFound() {
           style={{ animation: 'alice-float 3.2s ease-in-out infinite' }}
         />
 
-        <h1 className="mt-6 text-7xl sm:text-8xl font-black tracking-tighter bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-500 bg-clip-text text-transparent">
+        <h1 className="mt-6 text-7xl sm:text-8xl font-black tracking-tighter bg-gradient-to-r from-sky-500 via-sky-400 to-sky-500 bg-clip-text text-transparent">
           404
         </h1>
 
@@ -31,7 +31,7 @@ export default function NotFound() {
         <div className="mt-8 flex gap-3">
           <Link
             href="/"
-            className="px-6 py-2.5 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-black shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-black shadow-lg transition-all hover:scale-105 active:scale-95"
           >
             返回庭院
           </Link>

@@ -16,6 +16,7 @@ import MobileBackButton from '../components/MobileBackButton';
 import GlobalSearch from '../components/GlobalSearch';
 import MomoTalkNotice from '../components/MomoTalkNotice';
 import { getSortedPosts } from '../lib/content';
+import { AtmosphereProvider, AtmosphereGate, AtmosphereToggle } from '../components/Atmosphere';
 
 export const metadata: Metadata = {
   // OG 相对地址（og-image 等）的解析基准；不设置会退化成当前 host（dev 下是 localhost，分享图会失效）
@@ -65,10 +66,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
 
-      <body className="w-screen overflow-x-hidden min-h-full flex flex-col relative transition-colors duration-1000 bg-slate-50 dark:bg-slate-950 font-serif">
+      <body className="w-screen overflow-x-hidden min-h-full flex flex-col relative transition-colors duration-1000 bg-slate-50 dark:bg-slate-950 font-sans">
         <ThemeProvider>
+        <AtmosphereProvider>
 
-          <SplashScreen />
+          <AtmosphereGate name="splash"><SplashScreen /></AtmosphereGate>
 
           <MusicProvider>
             <div id="app-mount-root" className="flex-1 flex flex-col transition-opacity duration-1000">
@@ -87,16 +89,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   ></div>
                 </div>
 
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white/40 dark:bg-indigo-900/20 blur-[100px] rounded-full z-[-7] md:mix-blend-overlay mobile-hide-expensive"></div>
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-400/30 dark:bg-purple-900/30 blur-[100px] rounded-full z-[-7] md:mix-blend-overlay mobile-hide-expensive"></div>
+                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white/40 dark:bg-teal-900/20 blur-[100px] rounded-full z-[-7] md:mix-blend-overlay mobile-hide-expensive"></div>
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-300/30 dark:bg-sky-900/30 blur-[100px] rounded-full z-[-7] md:mix-blend-overlay mobile-hide-expensive"></div>
 
                 <div className="hidden md:block absolute inset-0 w-full h-full">
-                  <BackgroundEffects />
+                  <AtmosphereGate name="particles"><BackgroundEffects /></AtmosphereGate>
                 </div>
               </div>
 
               <div className="hidden md:block">
-                <DanmakuBackground />
+                <AtmosphereGate name="danmaku"><DanmakuBackground /></AtmosphereGate>
               </div>
 
               <div className="relative z-10 flex-1 flex flex-col">
@@ -108,7 +110,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
 
               <div className="hidden md:block">
-                <GlobalToolbox />
+                <AtmosphereGate name="toolbox"><GlobalToolbox /></AtmosphereGate>
               </div>
 
               <div className="md:hidden block">
@@ -116,7 +118,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
 
               <div className="hidden md:block">
-                <ClickEffect />
+                <AtmosphereGate name="click"><ClickEffect /></AtmosphereGate>
               </div>
             </div>
 
@@ -129,11 +131,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             `}} />
           </MusicProvider>
 
-          <div className="hidden md:block"><CyberCat /></div>
+          <div className="hidden md:block"><AtmosphereGate name="cybercat"><CyberCat /></AtmosphereGate></div>
 
-          <div className="hidden md:block"><MomoTalkNotice latest={getSortedPosts()[0] ? { slug: getSortedPosts()[0].slug, title: getSortedPosts()[0].title, formattedDate: getSortedPosts()[0].formattedDate } : null} /></div>
+          <div className="hidden md:block"><AtmosphereGate name="momotalk"><MomoTalkNotice latest={getSortedPosts()[0] ? { slug: getSortedPosts()[0].slug, title: getSortedPosts()[0].title, formattedDate: getSortedPosts()[0].formattedDate } : null} /></AtmosphereGate></div>
 
           <GlobalSearch />
+          <AtmosphereToggle />
+        </AtmosphereProvider>
 
         </ThemeProvider>
       </body>

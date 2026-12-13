@@ -237,10 +237,10 @@ export default function CyberCat() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-1.5 justify-center py-1 px-2">
-                    <span className="text-xs text-indigo-500 dark:text-indigo-400 font-extrabold animate-pulse">爱丽丝思考中</span>
-                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0 }} className="w-1.5 h-1.5 bg-indigo-500 rounded-full inline-block" />
-                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0.2 }} className="w-1.5 h-1.5 bg-indigo-500 rounded-full inline-block" />
-                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0.4 }} className="w-1.5 h-1.5 bg-indigo-500 rounded-full inline-block" />
+                    <span className="text-xs text-sky-500 dark:text-sky-400 font-extrabold animate-pulse">爱丽丝思考中</span>
+                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0 }} className="w-1.5 h-1.5 bg-sky-500 rounded-full inline-block" />
+                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0.2 }} className="w-1.5 h-1.5 bg-sky-500 rounded-full inline-block" />
+                    <motion.span animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 1, delay: 0.4 }} className="w-1.5 h-1.5 bg-sky-500 rounded-full inline-block" />
                   </div>
                 )}
               </div>
@@ -258,8 +258,8 @@ export default function CyberCat() {
           catMood === 'happy'
             ? 'bg-gradient-to-tr from-pink-400 to-rose-400 scale-110 animate-pulse'
             : catMood === 'thinking'
-            ? 'bg-gradient-to-tr from-indigo-400 via-purple-400 to-pink-400 scale-125 animate-spin-slow'
-            : 'bg-gradient-to-tr from-indigo-500/10 to-indigo-300/10 opacity-0 group-hover:opacity-100 group-hover:scale-100'
+            ? 'bg-gradient-to-tr from-sky-400 via-purple-400 to-pink-400 scale-125 animate-spin-slow'
+            : 'bg-gradient-to-tr from-sky-500/10 to-sky-300/10 opacity-0 group-hover:opacity-100 group-hover:scale-100'
         }`} />
 
         {/* 🌟 交互按钮区 */}
@@ -270,7 +270,7 @@ export default function CyberCat() {
                  e.stopPropagation();
                  if (!isBusy) setShowInput(!showInput);
               }}
-              className="bg-white/90 dark:bg-slate-700/90 p-2.5 rounded-full shadow-md hover:scale-110 active:scale-95 transition-transform border border-gray-100 dark:border-slate-600 text-indigo-500 hover:text-indigo-600 flex items-center justify-center backdrop-blur-sm"
+              className="bg-white/90 dark:bg-slate-700/90 p-2.5 rounded-full shadow-md hover:scale-110 active:scale-95 transition-transform border border-gray-100 dark:border-slate-600 text-sky-500 hover:text-sky-600 flex items-center justify-center backdrop-blur-sm"
               title="聊天"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -281,7 +281,7 @@ export default function CyberCat() {
             {/* 🔊 语音开关 */}
             <button
               onClick={(e) => { e.stopPropagation(); toggleVoice(); }}
-              className="bg-white/90 dark:bg-slate-700/90 p-2 rounded-full shadow-md hover:scale-110 active:scale-95 transition-transform border border-gray-100 dark:border-slate-600 text-indigo-500 flex items-center justify-center backdrop-blur-sm"
+              className="bg-white/90 dark:bg-slate-700/90 p-2 rounded-full shadow-md hover:scale-110 active:scale-95 transition-transform border border-gray-100 dark:border-slate-600 text-sky-500 flex items-center justify-center backdrop-blur-sm"
               title={voiceOn ? '关闭语音' : '开启语音'}
             >
               <span className="text-base leading-none">{voiceOn ? '🔊' : '🔇'}</span>
@@ -378,7 +378,7 @@ export default function CyberCat() {
                       e.stopPropagation();
                       handleQuick聊天(prompt.text);
                     }}
-                    className="bg-white/90 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 rounded-full px-3 py-1 text-xs font-bold shadow-sm hover:shadow-md transition-all active:scale-95 backdrop-blur-sm cursor-pointer whitespace-nowrap"
+                    className="bg-white/90 dark:bg-slate-800/90 hover:bg-sky-50 dark:hover:bg-sky-950/40 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 rounded-full px-3 py-1 text-xs font-bold shadow-sm hover:shadow-md transition-all active:scale-95 backdrop-blur-sm cursor-pointer whitespace-nowrap"
                   >
                     {prompt.label}
                   </button>
@@ -407,7 +407,7 @@ export default function CyberCat() {
                 className={`rounded-full p-1.5 ml-1 flex items-center justify-center transition-colors shrink-0 ${
                   isThinking || !inputValue.trim()
                     ? 'bg-gray-200 text-gray-400 dark:bg-slate-700'
-                    : 'bg-indigo-500 hover:bg-indigo-600 text-white'
+                    : 'bg-sky-500 hover:bg-sky-600 text-white'
                 }`}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">

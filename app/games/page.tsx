@@ -17,7 +17,7 @@ export default function GamesPage() {
           {/* 页头 */}
           <div className="text-center mb-10">
             <h1 className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-white tracking-wide">
-              游戏<span className="text-indigo-500">架</span>
+              游戏<span className="text-sky-500">架</span>
             </h1>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 font-bold tracking-widest">
               记录我在各个世界的足迹
@@ -47,13 +47,13 @@ export default function GamesPage() {
                 {/* 内容区 */}
                 <div className="p-5">
                   <h2 className="text-lg font-black text-slate-800 dark:text-white">{game.name}</h2>
-                  <p className="mt-1 text-xs font-bold text-indigo-500 dark:text-indigo-400">
+                  <p className="mt-1 text-xs font-bold text-sky-500 dark:text-sky-400">
                     {game.progress}
                   </p>
                   <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold mt-0.5">
                     ⏳ {game.hours}
                   </p>
-                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-indigo-400/50 pl-3">
+                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-sky-400/50 pl-3">
                     {game.comment}
                   </p>
                 </div>
